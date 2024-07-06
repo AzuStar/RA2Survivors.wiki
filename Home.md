@@ -35,7 +35,10 @@ Regardless of what ability (passive or weapon) is rolled, player will be offered
 
 ![image](https://github.com/AzuStar/RA2Survivors/assets/52426335/76a14d15-cc5f-4347-b1cc-f1cff1fef6d0)
 
-When player reaches the end of the rotation of steps, the rotation will loop around and restart at the beginning.
+```
+// TODO
+// When player reaches the end of the rotation of steps, the rotation will loop around and restart at the beginning.
+```
 
 Player is given an upgrade after picking up crate when defeating each boss. The upgrade is chosen automatically by taking the list of all upgrades that were already upgraded at least once and selected randomly with equal chance.
 
