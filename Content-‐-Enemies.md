@@ -12,7 +12,7 @@
 - MaxHealth: `3`
 - ExperienceDropped: `7`
 
-## Tanya
+## Tanya (Boss)
 
 - MovementSpeed: `10`
 - Damage: `25`
