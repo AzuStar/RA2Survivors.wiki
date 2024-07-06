@@ -81,6 +81,7 @@ Base class for Player and enemy units. It contains stats:
 - experience dropped
 - current experience
 - level
+- attack speed
 - experience gain rate
 
 Health regeneration will be executed in update loop and heal entity every frame.
