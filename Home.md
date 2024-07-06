@@ -58,7 +58,7 @@ Global state variables:
 - `currentEnemies` that is a number of all enemies currently spawned on the map
 - maximum number of enemies that can exist on the map at the same time `maxEnemies` (bosses ignore this limit)
 
-When timer is executed, global `currentEnemies` is checked against `maxEnemies`. If currentEnemies is above, the spawn is skipped. Otherwise, local enemy `currentCount` is checked against `minEnemies`. If above, a spawn chance is used as additional check to roll on whether enemy should be spawned. If below or spawn chance check is successful, 3-5 (random) enemies are spawned in random place within spawn range, local `currentCount` is incremented, global `currentEnemies` is incremented.
+When timer is executed, global `currentEnemies` is checked against `maxEnemies`. If currentEnemies is above, the spawn is skipped. Otherwise, local enemy `currentCount` is checked against `minEnemies`. If above, a spawn chance is used as additional check to roll on whether enemy should be spawned. If below or spawn chance check is successful, `max(1, rand(3,5) % (minEnemies-currentEnemies))` enemies are spawned in random place within spawn range, local `currentCount` is incremented, global `currentEnemies` is incremented.
 
 ### Spawn Events
 
