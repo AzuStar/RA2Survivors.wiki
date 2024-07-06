@@ -46,9 +46,41 @@ Enemies spawn outside of visible screen in a small range referred to as spawn ra
 Enemies spawn according to the current wave, spawn timer is set to 1 second. Wave lasts for some `wave_duration` time.
 
 During any particular wave, there will be a list of enemies with settings:
+- type of enemy
 - number of enemies that should be on the map `minEnemies`
 - spawn chance past number of `minEnemies`
+- `currentCount`, that is incremented when enemy is spawned
 
+Global state variables:
+- `currentEnemies` that is a number of all enemies currently spawned on the map
+- maximum number of enemies that can exist on the map at the same time `maxEnemies` (bosses ignore this limit)
 
+When timer is executed, global `currentEnemies` is checked against `maxEnemies`. If currentEnemies is above, the spawn is skipped. Otherwise, local enemy `currentCount` is checked against `minEnemies`. If above, a spawn chance is used as additional check to roll on whether enemy should be spawned. If below or spawn chance check is successful, 3-5 (random) enemies are spawned in random place within spawn range, local `currentCount` is incremented, global `currentEnemies` is incremented.
 
+### Spawn Events
 
+A level has a list of spawn events, which provide a custom way of spawning enemies independent of waves. They ignore any limit checks and are always executed. Each event contains:
+- list of enemies
+  - type of enemy
+  - enemy count to spawn
+  - location offset from player location
+- when to execute
+
+### Bosses
+
+Bosses are special type of enemy units that are spawned only through spawn events and have higher stats than regular enemies. On death, they drop pickup-able upgrade crates.
+
+### Entity
+
+Base class for Player and enemy units. It contains stats:
+- movement speed
+- damage
+- current health
+- max health
+- health regeneration in 5 seconds
+- experience dropped
+- current experience
+- level
+- experience gain rate
+
+Health regeneration will be executed in update loop and heal entity every frame.
