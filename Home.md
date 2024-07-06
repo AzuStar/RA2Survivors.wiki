@@ -43,7 +43,7 @@ Player is given an upgrade after picking up crate when defeating each boss. The 
 
 Enemies spawn outside of visible screen in a small range referred to as spawn range and start moving toward the player. When, enemies end up outside of spawn range, they are despawned.
 
-Enemies spawn according to the current wave. Wave lasts for some `wave_duration` time.
+Enemies spawn according to the current wave, spawn timer is set to 1 second. Wave lasts for some `wave_duration` time.
 
 During any particular wave, there will be a list of enemies with settings:
 - number of enemies that should be on the map `minEnemies`
