@@ -85,3 +85,8 @@ Base class for Player and enemy units. It contains stats:
 - experience gain rate
 
 Health regeneration will be executed in update loop and heal entity every frame.
+
+### Player Entity
+
+Player weapons have a reload mechanic (cooldown before firing again). Weapons fire every `WeaponReloadSpeed/AttackSpeed` seconds.
+
